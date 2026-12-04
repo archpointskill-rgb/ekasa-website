@@ -13,7 +13,7 @@ AR = '<i class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" s
 def btn(t, href, cls="btn-primary", ar=True):
     return f'<a class="btn {cls}" href="{href}">{t}{AR if ar else ""}</a>'
 
-PAGES = [("index", "Home"), ("about", "About"), ("faq", "FAQ"), ("resources", "Resources"), ("testimonials", "Testimonials"), ("contact", "Contact")]
+PAGES = [("index", "Home"), ("report", "EKASA Report"), ("about", "About"), ("faq", "FAQ"), ("resources", "Resources"), ("testimonials", "Testimonials"), ("contact", "Contact")]
 
 BL = '<div class="blobs" aria-hidden="true"><i class="blob b1" data-speed=".07"></i><i class="blob b2" data-speed="-.05"></i><i class="blob b3" data-speed=".09"></i></div>'
 BLB = '<div class="blobs" aria-hidden="true"><i class="blob b1" data-speed=".05"></i><i class="blob b2" data-speed="-.04"></i></div>'
@@ -70,7 +70,7 @@ def shell(fn, title, desc, body, ctaTitle=None, scripts=""):
 <div class="fgrid">
 <div class="fcell"><img class="flogo" src="img/ekasa-logo.png" alt="EKASA"><p>Guided self-discovery and confidential counselling, in one place. Know yourself, heal what hurts.</p>{btn("Book assessment", FP)}</div>
 <div class="fcell"><h4>Not sure where to start? <em>Say hello.</em></h4><p>Tell us what feels off. We reply within a day.</p>{btn("Contact us", "contact.html", "btn-ghost")}</div>
-<div class="fcell"><div class="flinks"><ul><li><b>Explore</b></li><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="faq.html">FAQ</a></li></ul><ul><li><b>More</b></li><li><a href="resources.html">Resources</a></li><li><a href="testimonials.html">Testimonials</a></li><li><a href="contact.html">Contact</a></li></ul><ul><li><b>Book</b></li><li><a href="{DOST}">EKASA Dost</a></li><li><a href="{FP}">EKASA Seed</a></li><li><a href="{FP}">EKASA Flower</a></li></ul></div></div>
+<div class="fcell"><div class="flinks"><ul><li><b>Explore</b></li><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="faq.html">FAQ</a></li></ul><ul><li><b>More</b></li><li><a href="resources.html">Resources</a></li><li><a href="testimonials.html">Testimonials</a></li><li><a href="contact.html">Contact</a></li><li><a href="report.html">EKASA Report</a></li><li><a href="{BROCHURE}" download>Download brochure</a></li></ul><ul><li><b>Book</b></li><li><a href="{DOST}">EKASA Dost</a></li><li><a href="{FP}">EKASA Seed</a></li><li><a href="{FP}">EKASA Flower</a></li></ul></div></div>
 <div class="fcell"><a class="ph" href="tel:+919694300555">+91 96943 00555</a><a href="https://wa.me/919694300555">WhatsApp</a><a href="mailto:contact@ekasa.in">contact@ekasa.in</a><p>Arch Point Wellness Pvt. Ltd., 92/64, Patel Marg, Sector 9, Mansarovar, Jaipur 302020</p><a class="chip" href="https://instagram.com/archpoint_wellness">Instagram &middot; archpoint_wellness</a></div>
 <div class="fcell emerg"><b>Not for crisis situations.</b> Tele-MANAS: 14416 (24/7). Emergency: 112.</div>
 </div>
@@ -124,30 +124,23 @@ def tslider():
     arrow = lambda d, p: f'<button class="ib ts-{d}" aria-label="{"Previous" if d=="prev" else "Next"} testimonial"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="{p}"/></svg></button>'
     return f'<div class="tslider rv"><div class="ts-track" tabindex="0" aria-label="Testimonials">{"".join(slides)}</div><div class="ts-nav">{arrow("prev","M15 5l-7 7 7 7")}<div class="ts-dots">{dots}</div>{arrow("next","M9 5l7 7-7 7")}</div></div>'
 
+
+BROCHURE = "brochure/EKASA-Brochure.pdf"
+BRO_PAGES = ["Cover", "Why EKASA", "EKASA Plans", "EKASA Dost", "Your personal blueprint", "One place, two paths"]
+def brochure_block(cls=""):
+    pages = "".join(f'<button class="bro-pg" data-i="{i}" aria-label="Open brochure page {i+1}: {t}"><img src="brochure/b-{i+1}.jpg" alt="EKASA brochure page {i+1}: {t}" loading="lazy" width="620" height="877"><span>{i+1:02d} · {t}</span></button>' for i, t in enumerate(BRO_PAGES))
+    return f'''<section class="bro-sec {cls}" id="brochure"><div class="wrap">
+<div class="head rv"><span class="eyebrow">EKASA brochure</span><h2>Everything in <em>one</em> brochure</h2><p class="lead">Plans, who EKASA is for, EKASA Dost and what your report reveals. Flip through it here or download the PDF.</p>
+<div class="report-links">{btn("Download brochure (PDF)", BROCHURE, "btn-primary").replace('<a ', '<a download ', 1)}</div></div>
+<div class="bro-row rv">{pages}</div>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Brochure viewer"><button class="ib lb-x" aria-label="Close">&times;</button><button class="ib lb-p" aria-label="Previous page">&lsaquo;</button><img alt=""><button class="ib lb-n" aria-label="Next page">&rsaquo;</button><p class="lb-c"></p></div>
+</div></section>'''
+
 # ---------------- HOME
 tags = ["Get Clear", "Feel Heard", "Decide Better", "Move Forward"]
 chips = "".join(f'<span class="chip{" gold" if i%2 else ""}">{t}</span>' for i,t in enumerate(tags*2))
-home = f'''
-<section class="hero glassy">{BL}<div class="wrap">
-<span class="eyebrow fade-up d1">EKASA &middot; Arch Point Wellness</span>
-<h1><span class="ln"><span>Discover who you <em class="mark">really are.</em></span></span></h1>
-{acro("fade-up d2")}
-<p class="lead fade-up d3">Holistic wellness, rooted in tradition and made for modern life.</p>
-<p class="hero-support fade-up d3">Science, Soul &amp; Self in Harmony. Personality development, self-discovery and counselling for anyone aged 5 and above.</p>
-<p class="hindi fade-up d3" lang="hi">सबका अपना पथ, सबकी अपनी मंज़िल।</p>
-<div class="hero-actions fade-up d4">{btn("Begin Your Journey", FP)}{btn("Talk to EKASA Dost", DOST, "btn-ghost", False)}</div>
-<div class="proof glass fade-up d5"><span>{SESSIONS_COUNT} sessions conducted</span></div>
-<p class="trust-line fade-up d5">Private. Practical. Designed for everyday life.</p>
-<div class="marq fade-up d6" aria-hidden="true"><div class="marq-track">{chips}{chips}</div></div>
-<div class="tiles rv zoom">
-<div class="tile photo"><img src="img/tanya.jpg" alt="Tanya Maniktala"><div class="cap"><b>Tanya Maniktala</b><small>Actress</small></div></div>
-<div class="tile quote notch tilt">{BLB}<span class="qm">&ldquo;</span><p>EKASA helped me uncover my <b class="hl">strengths</b>, gain valuable personal insights, and truly understand my capabilities. Now I feel more empowered than ever to take on bigger things in life.</p><div class="who"><b>Tanya Maniktala</b><small>Actress</small></div></div>
-</div>
-<div class="stats glass rv"><div class="stat"><b data-to="{SESSIONS_VALUE}" data-suf="+">{SESSIONS_COUNT}</b><span>Sessions conducted</span></div><div class="stat"><b data-to="100" data-suf="%">100%</b><span>Confidential</span></div><div class="stat"><b data-to="98" data-suf="%">98%</b><span>Satisfaction rate</span></div></div>
-</div></section>
-
-<section class="alt report-sec" id="report"><div class="wrap">
-<div class="head rv"><span class="eyebrow">Our signature</span><h2>The EKASA <em>Flower</em> report</h2><p class="lead">The report every member receives, page for page. Drag, swipe or tap to turn a page, or open any page full size.</p></div>
+report_sec = f'''<section class="alt report-sec" id="report"><div class="wrap">
+<div class="head rv"><span class="eyebrow">Our signature</span><h2>The EKASA <em>Flower</em> report</h2><p class="lead">The report every member receives, page for page. Drag, swipe or tap to turn a page, or open any page full size.</p><div class="report-links">{btn("Open the full report page", "report.html", "btn-ghost btn-sm")}{btn("Download brochure", BROCHURE, "btn-primary btn-sm", True).replace('<a ', '<a download ', 1)}</div></div>
 <div class="bookwrap rv zoom">
 <div id="book" tabindex="0" role="region" aria-label="3D EKASA Flower sample report. Use the left and right arrow keys to turn pages.">
 <div class="loading" id="loading"><div>Preparing the report<i id="prog"></i></div></div>
@@ -184,6 +177,29 @@ home = f'''
 </div>
 </section>
 
+'''
+brochure_sec = brochure_block()
+home = f'''
+<section class="hero glassy">{BL}<div class="wrap">
+<span class="eyebrow fade-up d1">EKASA &middot; Arch Point Wellness</span>
+<h1><span class="ln"><span>Discover who you <em class="mark">really are.</em></span></span></h1>
+{acro("fade-up d2")}
+<p class="lead fade-up d3">Holistic wellness, rooted in tradition and made for modern life.</p>
+<p class="hero-support fade-up d3">Science, Soul &amp; Self in Harmony. Personality development, self-discovery and counselling for anyone aged 5 and above.</p>
+<p class="hindi fade-up d3" lang="hi">सबका अपना पथ, सबकी अपनी मंज़िल।</p>
+<div class="hero-actions fade-up d4">{btn("Begin Your Journey", FP)}{btn("Talk to EKASA Dost", DOST, "btn-ghost", False)}</div>
+<div class="proof glass fade-up d5"><span>{SESSIONS_COUNT} sessions conducted</span></div>
+<p class="trust-line fade-up d5">Private. Practical. Designed for everyday life.</p>
+<div class="marq fade-up d6" aria-hidden="true"><div class="marq-track">{chips}{chips}</div></div>
+<div class="tiles rv zoom">
+<div class="tile photo"><img src="img/tanya.jpg" alt="Tanya Maniktala"><div class="cap"><b>Tanya Maniktala</b><small>Actress</small></div></div>
+<div class="tile quote notch tilt">{BLB}<span class="qm">&ldquo;</span><p>EKASA helped me uncover my <b class="hl">strengths</b>, gain valuable personal insights, and truly understand my capabilities. Now I feel more empowered than ever to take on bigger things in life.</p><div class="who"><b>Tanya Maniktala</b><small>Actress</small></div></div>
+</div>
+<div class="stats glass rv"><div class="stat"><b data-to="{SESSIONS_VALUE}" data-suf="+">{SESSIONS_COUNT}</b><span>Sessions conducted</span></div><div class="stat"><b data-to="100" data-suf="%">100%</b><span>Confidential</span></div><div class="stat"><b data-to="98" data-suf="%">98%</b><span>Satisfaction rate</span></div></div>
+</div></section>
+
+{report_sec}
+{brochure_sec}
 <section><div class="wrap">
 <div class="head rv"><span class="eyebrow">About EKASA</span><h2>Know yourself, <em>grow</em> every day</h2></div>
 <p class="about-statement rv"><b>EKASA</b>, Emotional Knowledge, Aptitude &amp; Strength Awareness, is an innovative initiative by Arch Point Wellness that empowers individuals of all ages to discover their unique strengths, overcome limitations, understand themselves better and unlock their true potential through personalised assessments and expert guidance.</p>
@@ -275,6 +291,9 @@ home = f'''
 
 {band("Your clarity <em>starts</em> today.")}
 '''
+
+# ---------------- REPORT PAGE (e-version)
+report_page = head("EKASA Report", "The EKASA <em class=\"mark\">Flower</em> report", "Our signature report, as an e-book. Turn every page in 3D, read any page full size, and download the EKASA brochure.") + report_sec.replace('<section class="alt report-sec" id="report">', '<section class="report-sec report-page" id="report" style="padding-top:8px">', 1) + brochure_block("alt") + band("Get <em>your</em> own EKASA report.")
 
 # ---------------- ABOUT
 about = head("About us", "Why people <em class=\"mark\">choose</em> EKASA", "Self-discovery and confidential counselling, from Jaipur.").replace('</h1>', '</h1>' + acro("fade-up d3 acro-sm"), 1) + f'''
@@ -385,6 +404,7 @@ contact = head("Contact", "Talk to <em>EKASA.</em>", "Call, WhatsApp, or send an
 
 out = {
  "index": ("EKASA Jaipur | Self-Discovery Assessments & Counselling", "Self-discovery assessments, confidential counselling, and practical clarity in Jaipur by EKASA (Arch Point Wellness Pvt. Ltd.). Read a sample EKASA Flower report as a 3D book.", home),
+ "report": ("EKASA Flower Report | Sample E-Report & Brochure", "Read the EKASA Flower sample report as a 3D e-book, page by page, and download the EKASA brochure. EKASA by Arch Point Wellness, Jaipur.", report_page),
  "about": ("About EKASA Jaipur | Founders, Vision & Mission", "EKASA by Arch Point Wellness: our vision, mission, founders and experts, and the five words behind the name.", about),
  "faq": ("EKASA FAQ | Seed, Flower & Dost", "Get answers about EKASA Seed, Flower, and Dost, including what to expect, confidentiality, pricing, and how the process works.", faq),
  "resources": ("EKASA Resources | Self-Discovery & Counselling Guides", "Practical guides on assessment, counselling, burnout, and self-awareness from EKASA Jaipur.", res),
@@ -393,7 +413,7 @@ out = {
 }
 REPORT_JS = '\n<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>\n<script src="js/report.js" defer></script>'
 for k, (t, d, b) in out.items():
-    open(f"{k}.html", "w").write(shell(k, t, d, b, scripts=REPORT_JS if k == "index" else ""))
+    open(f"{k}.html", "w").write(shell(k, t, d, b, scripts=REPORT_JS if k in ("index", "report") else ""))
 open("404.html", "w", encoding="utf-8").write(shell("404", "Page not found | EKASA", "The page you requested could not be found.", head("404", "That page <em>moved.</em>", "Let's get you back to EKASA.") + f'<section><div class="wrap" style="text-align:center">{btn("Return home", "index.html")}</div></section>'))
 urls = [f"{SITE_URL}/" if k == "index" else f"{SITE_URL}/{k}.html" for k in out]
 open("sitemap.xml", "w", encoding="utf-8").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>{url}</loc></url>\n' for url in urls) + '</urlset>\n')
