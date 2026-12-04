@@ -452,3 +452,20 @@ footer{padding:0 16px 20px}
 @media(max-width:1000px){.report-inside{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:720px){.vm-card{min-height:0}.report-inside{grid-template-columns:1fr 1fr}}
 @media(max-width:640px){#book{height:auto;aspect-ratio:.74;min-height:0}.bar select{order:5;width:100%;max-width:none}.bar .btn{order:6;flex:1;justify-content:center}.reader .rt b{font-size:13px}}
+
+/* ---------- hero typography: EKASA acronym with highlighter sweep ---------- */
+:root{--hl:rgba(201,162,39,.42);--hl-strong:rgba(201,162,39,.55)}
+.mark{position:relative;white-space:nowrap;z-index:0}
+.mark::after{content:"";position:absolute;left:-.06em;right:-.08em;bottom:.04em;height:.34em;background:var(--hl);border-radius:.18em .4em .22em .5em;transform:scaleX(0) rotate(-1.2deg);transform-origin:left center;z-index:-1;animation:hlsweep .9s var(--ease) 1.05s forwards}
+.acro{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:.08em .42em;max-width:1160px;font-size:clamp(25px,3.4vw,44px);line-height:1.15;letter-spacing:-.035em;color:var(--ink)}
+.acro .aw{position:relative;z-index:0;padding:0 .06em;color:var(--muted);transition:color .4s var(--ease)}
+.acro .aw b{font-weight:500;font-style:italic;color:var(--maroon);font-size:1.18em;letter-spacing:-.02em}
+.acro .aw::after{content:"";position:absolute;left:-.04em;right:-.04em;bottom:.08em;height:.42em;background:var(--hl);border-radius:.2em .45em .25em .5em;transform:scaleX(0) rotate(-1.4deg);transform-origin:left center;z-index:-1;animation:hlsweep .7s var(--ease) forwards;animation-delay:calc(1.5s + var(--i)*.22s)}
+.acro .aw:nth-child(even)::after{transform:scaleX(0) rotate(1deg)}
+.acro .aw{animation:inkup .5s var(--ease) forwards;animation-delay:calc(1.5s + var(--i)*.22s)}
+@keyframes hlsweep{to{transform:scaleX(1) rotate(-1.4deg)}}
+@keyframes inkup{to{color:var(--ink)}}
+@media(hover:hover){.acro .aw:hover::after{background:var(--hl-strong)}}
+.acro-sm{font-size:clamp(20px,2.6vw,32px)}
+@media(max-width:720px){.acro{gap:.02em .32em;font-size:clamp(23px,7vw,32px)}.acro-sm{font-size:clamp(19px,5.6vw,26px)}}
+@media(prefers-reduced-motion:reduce){.mark::after,.acro .aw::after{transform:scaleX(1) rotate(-1.4deg)!important;animation:none!important}.acro .aw{color:var(--ink);animation:none!important}}

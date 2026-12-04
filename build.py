@@ -80,6 +80,11 @@ def shell(fn, title, desc, body, ctaTitle=None, scripts=""):
 </body>
 </html>'''
 
+ACRO_WORDS = ["Emotional", "Knowledge", "Aptitude", "Strength", "Awareness"]
+def acro(cls=""):
+    words = "".join(f'<span class="aw" style="--i:{i}"><b>{w[0]}</b>{w[1:]}</span>' for i, w in enumerate(ACRO_WORDS))
+    return f'<p class="acro {cls}" aria-label="EKASA: Emotional, Knowledge, Aptitude, Strength, Awareness">{words}</p>'
+
 def head(eb, h, lead):
     return f'<section class="page-head glassy">{BL}<div class="wrap"><span class="eyebrow fade-up d1">{eb}</span><h1 class="fade-up d2">{h}</h1><p class="lead fade-up d3">{lead}</p></div></section>'
 
@@ -96,7 +101,8 @@ chips = "".join(f'<span class="chip{" gold" if i%2 else ""}">{t}</span>' for i,t
 home = f'''
 <section class="hero glassy">{BL}<div class="wrap">
 <span class="eyebrow fade-up d1">EKASA &middot; Arch Point Wellness</span>
-<h1><span class="ln"><span>Discover who you <em>really are.</em></span></span></h1>
+<h1><span class="ln"><span>Discover who you <em class="mark">really are.</em></span></span></h1>
+{acro("fade-up d2")}
 <p class="lead fade-up d3">Holistic wellness, rooted in tradition and made for modern life.</p>
 <p class="hero-support fade-up d3">Science, Soul &amp; Self in Harmony. Personality development, self-discovery and counselling for anyone aged 5 and above.</p>
 <p class="hindi fade-up d3" lang="hi">सबका अपना पथ, सबकी अपनी मंज़िल।</p>
@@ -244,7 +250,7 @@ home = f'''
 '''
 
 # ---------------- ABOUT
-about = head("About us", "Why people <em>choose</em> EKASA", "Self-discovery and confidential counselling, from Jaipur.") + f'''
+about = head("About us", "Why people <em class=\"mark\">choose</em> EKASA", "Self-discovery and confidential counselling, from Jaipur.").replace('</h1>', '</h1>' + acro("fade-up d3 acro-sm"), 1) + f'''
 <section style="padding-top:0"><div class="wrap">
 <p class="about-statement rv" style="margin-bottom:48px"><b>EKASA</b>, Emotional Knowledge, Aptitude &amp; Strength Awareness, is an innovative initiative by Arch Point Wellness that empowers individuals of all ages to discover their unique strengths, overcome limitations, understand themselves better and unlock their true potential through personalised assessments and expert guidance.</p>
 <p class="hindi rv" lang="hi" style="text-align:center;margin:-24px 0 48px">सबका अपना पथ, सबकी अपनी मंज़िल।</p>
