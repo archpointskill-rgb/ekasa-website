@@ -279,8 +279,8 @@ home = f'''
 <section class="alt"><div class="wrap">
 <div class="head rv"><span class="eyebrow">Founder's message</span><h2>The people behind <em>EKASA</em></h2><p class="lead">Emotional &middot; Knowledge &middot; Aptitude &middot; Strength &middot; Awareness - the five words behind the name.</p></div>
 <div class="grid g2 stag founders" style="max-width:820px;margin:0 auto">
-<div class="person"><img src="img/founder-poonam.jpg" alt="Ar. Poonam Jain"><div class="cap"><b>Ar. Poonam Jain</b><span>Founder. Guided by emotional strength and purposeful clarity.</span></div></div>
-<div class="person"><img src="img/founder-amit.png" alt="Ar. Amit Khandelwal"><div class="cap"><b>Ar. Amit Khandelwal</b><span>Founder. Helps people reconnect with themselves through guided assessments and healing.</span></div></div>
+<div class="person"><img src="img/founder-poonam.jpg" alt="Ar. Poonam Jain"><div class="cap"><i class="role">Founder</i><b>Ar. Poonam Jain</b><span>Guided by emotional strength and purposeful clarity.</span></div></div>
+<div class="person"><img src="img/founder-amit.png" alt="Ar. Amit Khandelwal"><div class="cap"><i class="role">Founder</i><b>Ar. Amit Khandelwal</b><span>Helps people reconnect with themselves through guided assessments and healing.</span></div></div>
 </div></div></section>
 
 <section class="glassy">{BL}<div class="wrap"><div class="mood glass tilt rv zoom">
@@ -319,8 +319,8 @@ about = head("About us", "Why people <em class=\"mark\">choose</em> EKASA", "Sel
 <section class="alt"><div class="wrap">
 <div class="head rv"><span class="eyebrow">Founder's message</span><h2>The people behind <em>EKASA</em></h2><p class="lead">Emotional &middot; Knowledge &middot; Aptitude &middot; Strength &middot; Awareness - the five words behind the name.</p></div>
 <div class="grid g2 stag founders" style="max-width:820px;margin:0 auto">
-<div class="person"><img src="img/founder-poonam.jpg" alt="Ar. Poonam Jain"><div class="cap"><b>Ar. Poonam Jain</b><span>Founder. Guided by emotional strength and purposeful clarity.</span></div></div>
-<div class="person"><img src="img/founder-amit.png" alt="Ar. Amit Khandelwal"><div class="cap"><b>Ar. Amit Khandelwal</b><span>Founder. Helps people reconnect with themselves through guided assessments and healing.</span></div></div>
+<div class="person"><img src="img/founder-poonam.jpg" alt="Ar. Poonam Jain"><div class="cap"><i class="role">Founder</i><b>Ar. Poonam Jain</b><span>Guided by emotional strength and purposeful clarity.</span></div></div>
+<div class="person"><img src="img/founder-amit.png" alt="Ar. Amit Khandelwal"><div class="cap"><i class="role">Founder</i><b>Ar. Amit Khandelwal</b><span>Helps people reconnect with themselves through guided assessments and healing.</span></div></div>
 </div>
 <div class="head rv" style="margin-top:72px"><span class="eyebrow">Our experts</span><h2>The guides behind your <em>report</em></h2></div>
 <div class="grid g2 stag" style="max-width:820px;margin:0 auto">
