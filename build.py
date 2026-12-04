@@ -13,7 +13,7 @@ AR = '<i class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" s
 def btn(t, href, cls="btn-primary", ar=True):
     return f'<a class="btn {cls}" href="{href}">{t}{AR if ar else ""}</a>'
 
-PAGES = [("index", "Home"), ("report", "EKASA Report"), ("about", "About"), ("faq", "FAQ"), ("resources", "Resources"), ("testimonials", "Testimonials"), ("contact", "Contact")]
+PAGES = [("index", "Home"), ("about", "About"), ("faq", "FAQ"), ("resources", "Resources"), ("testimonials", "Testimonials"), ("contact", "Contact")]
 
 BL = '<div class="blobs" aria-hidden="true"><i class="blob b1" data-speed=".07"></i><i class="blob b2" data-speed="-.05"></i><i class="blob b3" data-speed=".09"></i></div>'
 BLB = '<div class="blobs" aria-hidden="true"><i class="blob b1" data-speed=".05"></i><i class="blob b2" data-speed="-.04"></i></div>'
@@ -70,7 +70,7 @@ def shell(fn, title, desc, body, ctaTitle=None, scripts=""):
 <div class="fgrid">
 <div class="fcell"><img class="flogo" src="img/ekasa-logo.png" alt="EKASA"><p>Guided self-discovery and confidential counselling, in one place. Know yourself, heal what hurts.</p>{btn("Book assessment", FP)}</div>
 <div class="fcell"><h4>Not sure where to start? <em>Say hello.</em></h4><p>Tell us what feels off. We reply within a day.</p>{btn("Contact us", "contact.html", "btn-ghost")}</div>
-<div class="fcell"><div class="flinks"><ul><li><b>Explore</b></li><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="faq.html">FAQ</a></li></ul><ul><li><b>More</b></li><li><a href="resources.html">Resources</a></li><li><a href="testimonials.html">Testimonials</a></li><li><a href="contact.html">Contact</a></li><li><a href="report.html">EKASA Report</a></li><li><a href="{BROCHURE}" download>Download brochure</a></li></ul><ul><li><b>Book</b></li><li><a href="{DOST}">EKASA Dost</a></li><li><a href="{FP}">EKASA Seed</a></li><li><a href="{FP}">EKASA Flower</a></li></ul></div></div>
+<div class="fcell"><div class="flinks"><ul><li><b>Explore</b></li><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="faq.html">FAQ</a></li></ul><ul><li><b>More</b></li><li><a href="resources.html">Resources</a></li><li><a href="testimonials.html">Testimonials</a></li><li><a href="contact.html">Contact</a></li><li><a href="ekasa-report.html">EKASA Report</a></li><li><a href="{BROCHURE}" download>Download brochure</a></li></ul><ul><li><b>Book</b></li><li><a href="{DOST}">EKASA Dost</a></li><li><a href="{FP}">EKASA Seed</a></li><li><a href="{FP}">EKASA Flower</a></li></ul></div></div>
 <div class="fcell"><a class="ph" href="tel:+919694300555">+91 96943 00555</a><a href="https://wa.me/919694300555">WhatsApp</a><a href="mailto:contact@ekasa.in">contact@ekasa.in</a><p>Arch Point Wellness Pvt. Ltd., 92/64, Patel Marg, Sector 9, Mansarovar, Jaipur 302020</p><a class="chip" href="https://instagram.com/archpoint_wellness">Instagram &middot; archpoint_wellness</a></div>
 <div class="fcell emerg"><b>Not for crisis situations.</b> Tele-MANAS: 14416 (24/7). Emergency: 112.</div>
 </div>
@@ -140,7 +140,7 @@ def brochure_block(cls=""):
 tags = ["Get Clear", "Feel Heard", "Decide Better", "Move Forward"]
 chips = "".join(f'<span class="chip{" gold" if i%2 else ""}">{t}</span>' for i,t in enumerate(tags*2))
 report_sec = f'''<section class="alt report-sec" id="report"><div class="wrap">
-<div class="head rv"><span class="eyebrow">Our signature</span><h2>The EKASA <em>Flower</em> report</h2><p class="lead">The report every member receives, page for page. Drag, swipe or tap to turn a page, or open any page full size.</p><div class="report-links">{btn("Open the full report page", "report.html", "btn-ghost btn-sm")}{btn("Download brochure", BROCHURE, "btn-primary btn-sm", True).replace('<a ', '<a download ', 1)}</div></div>
+<div class="head rv"><span class="eyebrow">Our signature</span><h2>The EKASA <em>Flower</em> report</h2><p class="lead">The report every member receives, page for page. Drag, swipe or tap to turn a page, or open any page full size.</p><div class="report-links">{btn("Open the report on its own page", "ekasa-report.html", "btn-ghost btn-sm")}{btn("Download brochure", BROCHURE, "btn-primary btn-sm", True).replace('<a ', '<a download ', 1)}</div></div>
 <div class="bookwrap rv zoom">
 <div id="book" tabindex="0" role="region" aria-label="3D EKASA Flower sample report. Use the left and right arrow keys to turn pages.">
 <div class="loading" id="loading"><div>Preparing the report<i id="prog"></i></div></div>
@@ -404,7 +404,6 @@ contact = head("Contact", "Talk to <em>EKASA.</em>", "Call, WhatsApp, or send an
 
 out = {
  "index": ("EKASA Jaipur | Self-Discovery Assessments & Counselling", "Self-discovery assessments, confidential counselling, and practical clarity in Jaipur by EKASA (Arch Point Wellness Pvt. Ltd.). Read a sample EKASA Flower report as a 3D book.", home),
- "report": ("EKASA Flower Report | Sample E-Report & Brochure", "Read the EKASA Flower sample report as a 3D e-book, page by page, and download the EKASA brochure. EKASA by Arch Point Wellness, Jaipur.", report_page),
  "about": ("About EKASA Jaipur | Founders, Vision & Mission", "EKASA by Arch Point Wellness: our vision, mission, founders and experts, and the five words behind the name.", about),
  "faq": ("EKASA FAQ | Seed, Flower & Dost", "Get answers about EKASA Seed, Flower, and Dost, including what to expect, confidentiality, pricing, and how the process works.", faq),
  "resources": ("EKASA Resources | Self-Discovery & Counselling Guides", "Practical guides on assessment, counselling, burnout, and self-awareness from EKASA Jaipur.", res),
@@ -413,9 +412,55 @@ out = {
 }
 REPORT_JS = '\n<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>\n<script src="js/report.js" defer></script>'
 for k, (t, d, b) in out.items():
-    open(f"{k}.html", "w").write(shell(k, t, d, b, scripts=REPORT_JS if k in ("index", "report") else ""))
+    open(f"{k}.html", "w").write(shell(k, t, d, b, scripts=REPORT_JS if k == "index" else ""))
 open("404.html", "w", encoding="utf-8").write(shell("404", "Page not found | EKASA", "The page you requested could not be found.", head("404", "That page <em>moved.</em>", "Let's get you back to EKASA.") + f'<section><div class="wrap" style="text-align:center">{btn("Return home", "index.html")}</div></section>'))
-urls = [f"{SITE_URL}/" if k == "index" else f"{SITE_URL}/{k}.html" for k in out]
+
+# ---------------- STANDALONE REPORT PAGE (separate, no site menu or sections)
+def standalone_report():
+    sec = report_sec
+    i = sec.index('<div class="bookwrap'); j = sec.index('<p class="note"')
+    book = sec[i:j].replace(' rv zoom', '')
+    k = sec.index('<div class="reader"'); reader = sec[k:sec.rindex('</section>')]
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>EKASA Flower Report | E-Report by Arch Point Wellness</title>
+<meta name="description" content="The EKASA Flower sample report as a 3D e-book. Turn every page, read any page full size. EKASA by Arch Point Wellness, Jaipur.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="{SITE_URL}/ekasa-report.html">
+<meta property="og:site_name" content="EKASA">
+<meta property="og:type" content="website">
+<meta property="og:title" content="EKASA Flower Report: the e-version">
+<meta property="og:description" content="Turn the pages of the EKASA Flower report in 3D.">
+<meta property="og:url" content="{SITE_URL}/ekasa-report.html">
+<meta property="og:image" content="report/p-01.jpg">
+<meta name="theme-color" content="#4F1519">
+<link rel="icon" href="img/ekasa-wordmark.png">
+<link rel="preload" href="fonts/InterTight-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="solo">
+<header class="solo-top">
+<a class="solo-logo" href="index.html" aria-label="EKASA website"><img src="img/ekasa-wordmark.png" alt="EKASA" width="103" height="30"></a>
+<div class="solo-title"><b>EKASA <em>Flower</em> Report</b><span>e-version · sample report</span></div>
+<div class="solo-acts">{btn("Brochure", BROCHURE, "btn-ghost btn-sm").replace('<a ', '<a download ', 1)}{btn("Book assessment", FP, "btn-primary btn-sm")}</div>
+</header>
+<main id="main" class="solo-main">
+<section class="report-sec solo-book" id="report">
+{book}
+{reader}
+</section>
+</main>
+<footer class="solo-foot">EKASA by Arch Point Wellness Pvt. Ltd. &middot; 92/64, Patel Marg, Mansarovar, Jaipur &middot; <a href="tel:+919694300555">+91 96943 00555</a> &middot; <a href="index.html">Visit the EKASA website</a></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+<script src="js/report.js" defer></script>
+</body>
+</html>"""
+open("ekasa-report.html", "w", encoding="utf-8").write(standalone_report())
+
+urls = [f"{SITE_URL}/" if k == "index" else f"{SITE_URL}/{k}.html" for k in out] + [f"{SITE_URL}/ekasa-report.html"]
 open("sitemap.xml", "w", encoding="utf-8").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>{url}</loc></url>\n' for url in urls) + '</urlset>\n')
 open("robots.txt", "w", encoding="utf-8").write(f"User-agent: *\nAllow: /\nSitemap: {SITE_URL}/sitemap.xml\n")
 print("ok")

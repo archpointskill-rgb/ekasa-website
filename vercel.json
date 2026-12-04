@@ -2,9 +2,25 @@
   "redirects": [
     {
       "source": "/(.*)",
-      "has": [{ "type": "host", "value": "ekasa.life" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "ekasa.life"
+        }
+      ],
       "destination": "https://www.ekasa.life/$1",
       "permanent": true
+    },
+    {
+      "source": "/report.html",
+      "destination": "/ekasa-report.html",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/ekasa-report",
+      "destination": "/ekasa-report.html"
     }
   ]
 }
