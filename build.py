@@ -95,6 +95,35 @@ def quote(q, n, r, cls="", av=None):
     a = f'<img src="img/{av}" alt="">' if av else n[0]
     return f'<div class="card {cls}"><span class="qm">&ldquo;</span><q>{q}</q><div class="by"><span class="av">{a}</span><span><b>{n}</b><small>{r}</small></span></div></div>'
 
+
+# ---------------- TESTIMONIAL SLIDER
+# Add a photo as img/testimonials/<file> and fill "quote" to show a person. Entries with an empty quote stay hidden.
+TESTIMONIALS = [
+ {"name": "Tanya Maniktala", "role": "Actress", "photo": "tanya.jpg", "quote": "EKASA helped me uncover my strengths, gain valuable personal insights, and truly understand my capabilities. Now I feel more empowered than ever to take on bigger things in life."},
+ {"name": "Sh. Suresh Singh Rawat", "role": "EKASA member", "photo": "testimonials/suresh-singh-rawat.jpg", "quote": ""},
+ {"name": "Bhim Singh Kasnia", "role": "State Coordinator, Pravasi Sangh Rajasthan", "photo": "testimonials/bhim-singh-kasnia.jpg", "quote": ""},
+ {"name": "Ms. Pratima Naithani", "role": "Ex President, Laghu Udyog Bharti, Jaipur", "photo": "testimonials/pratima-naithani.jpg", "quote": "From HRV and brain tapping to diet reading, the sessions were deeply enriching. I highly recommend EKASA."},
+ {"name": "Capt. Vineet Ranawat", "role": "Manager, Kanha Shanti Vanam", "photo": "testimonials/vineet-ranawat.jpg", "quote": "I was impressed by the blend of science, technology, and holistic techniques used for healing."},
+ {"name": "Anushka Srivastava", "role": "HR Executive", "photo": "testimonials/anushka-srivastava.jpg", "quote": "I went in overwhelmed and left with a much clearer mind and a sense of calm. It genuinely helped me."},
+ {"name": "Dhanshree", "role": "Interior Designer", "photo": "testimonials/dhanshree.jpg", "quote": "I left the session feeling heard, understood, and lighter than when I walked in."},
+ {"name": "Khusbu", "role": "Design Expert", "photo": "testimonials/khusbu.jpg", "quote": "I finally have a space where I don't have to explain myself before being understood."},
+]
+import os as _os
+def _initials(n):
+    parts = [p for p in n.replace("Sh.", "").replace("Ms.", "").replace("Capt.", "").split() if p[:1].isalpha()]
+    return (parts[0][0] + (parts[-1][0] if len(parts) > 1 else "")).upper()
+def tslider():
+    slides = []
+    for t in TESTIMONIALS:
+        if not t["quote"]:
+            continue
+        has = _os.path.exists("img/" + t["photo"])
+        pic = f'<img src="img/{t["photo"]}" alt="{t["name"]}" loading="lazy">' if has else f'<span class="ts-init">{_initials(t["name"])}</span>'
+        slides.append(f'<figure class="ts"><div class="ts-ph{" has" if has else ""}">{pic}</div><blockquote><span class="qm">&ldquo;</span>{t["quote"]}</blockquote><figcaption><b>{t["name"]}</b><small>{t["role"]}</small></figcaption></figure>')
+    dots = "".join(f'<button class="ts-dot" aria-label="Show testimonial {i+1}"></button>' for i in range(len(slides)))
+    arrow = lambda d, p: f'<button class="ib ts-{d}" aria-label="{"Previous" if d=="prev" else "Next"} testimonial"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="{p}"/></svg></button>'
+    return f'<div class="tslider rv"><div class="ts-track" tabindex="0" aria-label="Testimonials">{"".join(slides)}</div><div class="ts-nav">{arrow("prev","M15 5l-7 7 7 7")}<div class="ts-dots">{dots}</div>{arrow("next","M9 5l7 7-7 7")}</div></div>'
+
 # ---------------- HOME
 tags = ["Get Clear", "Feel Heard", "Decide Better", "Move Forward"]
 chips = "".join(f'<span class="chip{" gold" if i%2 else ""}">{t}</span>' for i,t in enumerate(tags*2))
@@ -117,33 +146,8 @@ home = f'''
 <div class="stats glass rv"><div class="stat"><b data-to="{SESSIONS_VALUE}" data-suf="+">{SESSIONS_COUNT}</b><span>Sessions conducted</span></div><div class="stat"><b data-to="100" data-suf="%">100%</b><span>Confidential</span></div><div class="stat"><b data-to="98" data-suf="%">98%</b><span>Satisfaction rate</span></div></div>
 </div></section>
 
-<section class="alt"><div class="wrap">
-<div class="head rv"><span class="eyebrow">About EKASA</span><h2>Know yourself, <em>grow</em> every day</h2></div>
-<p class="about-statement rv"><b>EKASA</b>, Emotional Knowledge, Aptitude &amp; Strength Awareness, is an innovative initiative by Arch Point Wellness that empowers individuals of all ages to discover their unique strengths, overcome limitations, understand themselves better and unlock their true potential through personalised assessments and expert guidance.</p>
-<div class="pillars stag" style="margin-top:40px">
-{"".join(f'<div class="pillar"><b>{a}</b><span>{b}</span></div>' for a,b in zip("EKASA",["Emotional","Knowledge","Aptitude","Strength","Awareness"]))}
-</div>
-<div class="grid vm stag" style="margin-top:16px">
-<div class="card vm-card"><span class="eyebrow" style="align-self:flex-start">Our vision</span><p class="vm-text">To bring a positive and progressive change in the world by empowering every individual to become a better version of themselves and lead a happier, healthier, more productive and fulfilling life.</p></div>
-<div class="card accent vm-card"><span class="eyebrow" style="align-self:flex-start;color:var(--ink)">Our mission</span><p class="vm-text">To unlock human potential through self-awareness and personalised guidance, empowering every individual to live happier, grow stronger and become better every day.</p></div>
-</div>
-</div></section>
-
-<section><div class="wrap">
-<div class="head rv"><span class="eyebrow">Why choose EKASA</span><h2>Why choose <em>EKASA</em></h2><p class="lead">A thoughtful path to understanding yourself, built on ancient wisdom and modern science.</p></div>
-<div class="grid g3 why-grid stag">
-<div class="card"><span class="num">1</span><h3>Ancient wisdom, modern science</h3><p>We blend ancient sciences with modern psychological and neurological tools for a fuller picture of who you are.</p></div>
-<div class="card"><span class="num">2</span><h3>For every stage of life</h3><p>Designed for anyone aged 5 and above: school students, college students, working professionals and parents.</p></div>
-<div class="card"><span class="num">3</span><h3>{SESSIONS_COUNT} sessions conducted</h3><p>Individuals and families have used EKASA to find clarity in studies, career, relationships and everyday life. <!-- VERIFY: "individuals and families" is a soft estimate; adjust or remove --></p></div>
-<div class="card"><span class="num">4</span><h3>Clear, practical reports</h3><p>A guided assessment of about one hour, with your personalised report ready in 2 to 3 working days.</p></div>
-<div class="card"><span class="num">5</span><h3>Private and confidential</h3><p>Your sessions and results stay between you and EKASA (and a parent or guardian for a child).</p></div>
-<div class="card"><span class="num">6</span><h3>Online and in person</h3><p>EKASA Dost counselling is available both online and in person, so support fits your life.</p></div>
-</div>
-<div style="text-align:center;margin-top:36px">{btn("Book your EKASA session", FP, "btn-primary")}</div>
-</div></section>
-
 <section class="alt report-sec" id="report"><div class="wrap">
-<div class="head rv"><span class="eyebrow">Sample report</span><h2>Turn the pages of a <em>Flower</em> report</h2><p class="lead">This is the EKASA Flower sample report, page for page as members receive it. Drag, swipe or tap a page to turn it, or open any page full size.</p></div>
+<div class="head rv"><span class="eyebrow">Our signature</span><h2>The EKASA <em>Flower</em> report</h2><p class="lead">The report every member receives, page for page. Drag, swipe or tap to turn a page, or open any page full size.</p></div>
 <div class="bookwrap rv zoom">
 <div id="book" tabindex="0" role="region" aria-label="3D EKASA Flower sample report. Use the left and right arrow keys to turn pages.">
 <div class="loading" id="loading"><div>Preparing the report<i id="prog"></i></div></div>
@@ -181,6 +185,31 @@ home = f'''
 </section>
 
 <section><div class="wrap">
+<div class="head rv"><span class="eyebrow">About EKASA</span><h2>Know yourself, <em>grow</em> every day</h2></div>
+<p class="about-statement rv"><b>EKASA</b>, Emotional Knowledge, Aptitude &amp; Strength Awareness, is an innovative initiative by Arch Point Wellness that empowers individuals of all ages to discover their unique strengths, overcome limitations, understand themselves better and unlock their true potential through personalised assessments and expert guidance.</p>
+<div class="pillars stag" style="margin-top:40px">
+{"".join(f'<div class="pillar"><b>{a}</b><span>{b}</span></div>' for a,b in zip("EKASA",["Emotional","Knowledge","Aptitude","Strength","Awareness"]))}
+</div>
+<div class="grid vm stag" style="margin-top:16px">
+<div class="card vm-card"><span class="eyebrow" style="align-self:flex-start">Our vision</span><p class="vm-text">To bring a positive and progressive change in the world by empowering every individual to become a better version of themselves and lead a happier, healthier, more productive and fulfilling life.</p></div>
+<div class="card accent vm-card"><span class="eyebrow" style="align-self:flex-start;color:var(--ink)">Our mission</span><p class="vm-text">To unlock human potential through self-awareness and personalised guidance, empowering every individual to live happier, grow stronger and become better every day.</p></div>
+</div>
+</div></section>
+
+<section class="alt"><div class="wrap">
+<div class="head rv"><span class="eyebrow">Why choose EKASA</span><h2>Why choose <em>EKASA</em></h2><p class="lead">A thoughtful path to understanding yourself, built on ancient wisdom and modern science.</p></div>
+<div class="grid g3 why-grid stag">
+<div class="card"><span class="num">1</span><h3>Ancient wisdom, modern science</h3><p>We blend ancient sciences with modern psychological and neurological tools for a fuller picture of who you are.</p></div>
+<div class="card"><span class="num">2</span><h3>For every stage of life</h3><p>Designed for anyone aged 5 and above: school students, college students, working professionals and parents.</p></div>
+<div class="card"><span class="num">3</span><h3>{SESSIONS_COUNT} sessions conducted</h3><p>Individuals and families have used EKASA to find clarity in studies, career, relationships and everyday life. <!-- VERIFY: "individuals and families" is a soft estimate; adjust or remove --></p></div>
+<div class="card"><span class="num">4</span><h3>Clear, practical reports</h3><p>A guided assessment of about one hour, with your personalised report ready in 2 to 3 working days.</p></div>
+<div class="card"><span class="num">5</span><h3>Private and confidential</h3><p>Your sessions and results stay between you and EKASA (and a parent or guardian for a child).</p></div>
+<div class="card"><span class="num">6</span><h3>Online and in person</h3><p>EKASA Dost counselling is available both online and in person, so support fits your life.</p></div>
+</div>
+<div style="text-align:center;margin-top:36px">{btn("Book your EKASA session", FP, "btn-primary")}</div>
+</div></section>
+
+<section><div class="wrap">
 <div class="head rv"><span class="eyebrow">How it works</span><h2>Three steps, start to <em>finish</em></h2></div>
 <div class="grid g3 steps stag">
 <div class="card step"><span class="num">1</span><h3>Discover</h3><p>Book a one-hour assessment. Your report arrives in two to three working days.</p></div>
@@ -190,11 +219,12 @@ home = f'''
 
 <section class="alt"><div class="wrap">
 <div class="head rv"><span class="eyebrow">Programs</span><h2>Pick where you <em>start</em></h2><p class="lead">Two assessments, one counselling service. Every price is shared on enquiry.</p></div>
-<div class="grid g3 stag">
+<div class="grid g3 stag m-swipe">
 <div class="card prog"><span class="tag">Assessment</span><h3>EKASA Seed</h3><p>Personality, brain dominance, learning style, and career fit. The foundation.</p><dl><div><dt>Duration</dt><dd>1 hour</dd></div><div><dt>Report</dt><dd>2&ndash;3 days</dd></div><div><dt>Price</dt><dd>On enquiry</dd></div></dl>{btn("Book EKASA Seed", FP, "btn-primary")}</div>
 <div class="card prog accent"><span class="tag">Assessment</span><h3>EKASA Flower</h3><p>Everything in Seed, plus Astrology, Numerology, and Chakra Assessment.</p><dl><div><dt>Duration</dt><dd>1 hour</dd></div><div><dt>Report</dt><dd>2&ndash;3 days</dd></div><div><dt>Price</dt><dd>On enquiry</dd></div></dl>{btn("Book EKASA Flower", FP, "btn-light")}</div>
 <div class="card prog"><span class="tag">Counselling</span><h3>EKASA Dost</h3><p>Confidential counselling for stress, relationships, career, and family.</p><dl><div><dt>Format</dt><dd>Online or in-person</dd></div><div><dt>Confidentiality</dt><dd>100%</dd></div><div><dt>Price</dt><dd>On enquiry</dd></div></dl>{btn("Start counselling", DOST, "btn-primary")}</div>
-</div></div></section>
+</div>
+<p class="m-swipe-hint">Swipe to see more →</p></div></section>
 
 <section><div class="wrap">
 <div class="head rv"><span class="eyebrow">Who it's for</span><h2>Who this is <em>for</em></h2></div>
@@ -207,11 +237,12 @@ home = f'''
 
 <section class="alt"><div class="wrap">
 <div class="head rv"><span class="eyebrow">Recognition</span><h2>Recognised and <em>trusted</em></h2><p class="lead">Awards for the work, and some of the people who have experienced it.</p></div>
-<div class="grid g3 stag">
+<div class="grid g3 stag m-swipe">
 <div class="card award"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M8.5 13.5L7 21l5-3 5 3-1.5-7.5"/></svg></span><h3>National Icon Award 2025</h3><p>Honoured as a pioneer in Quantum Architecture and EKASA.</p></div>
 <div class="card award"><span class="ico"><svg viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 01-10 0V4zM7 6H4c0 3 1.5 4.5 3.5 4.8M17 6h3c0 3-1.5 4.5-3.5 4.8M12 14v4M8 21h8"/></svg></span><h3>3rd Asia's Leadership Award 2025</h3><p>Recognised for leadership in wellness and self-discovery.</p></div>
 <div class="card award"><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.5-7 10-7 10z"/></svg></span><h3>Certified Heartfulness Trainer</h3><p>Founder Ar. Poonam Jain brings Heartfulness meditation into EKASA.</p></div>
 </div>
+<p class="m-swipe-hint">Swipe to see more →</p>
 <div class="names rv">
 <span class="chip"><b>Tanya Maniktala</b>&nbsp;&middot; Actress</span>
 <span class="chip"><b>Mr. Kamalakannan</b>&nbsp;&middot; CEO, Wellness by Heartfulness</span>
@@ -223,21 +254,17 @@ home = f'''
 </div>
 </div></section>
 
-<section class="glassy">{BL}<div class="wrap">
-<div class="head rv"><span class="eyebrow">Kind words</span><h2>What people <em>say</em></h2></div>
-<div class="grid g3 stag">
-{quote("A deeply enriching experience, from the assessment to the consultation that followed.", "Ms. Pratima Naithani", "Ex President, Laghu Udyog Bharti, Jaipur")}
-{quote("I left the session feeling heard, understood, and lighter than when I walked in.", "Dhanshree", "Interior Designer", "accent")}
-{quote("I finally have a space where I don't have to explain myself before being understood.", "Khusbu", "Design Expert")}
-</div>
-<div style="text-align:center;margin-top:36px" class="rv">{btn("Read more stories", "testimonials.html", "btn-ghost")}</div>
+<section class="glassy" id="stories">{BL}<div class="wrap">
+<div class="head rv"><span class="eyebrow">Kind words</span><h2>What people <em>say</em></h2><p class="lead">Members, parents and professionals on what changed for them.</p></div>
+{tslider()}
+<div style="text-align:center;margin-top:28px" class="rv">{btn("Read more stories", "testimonials.html", "btn-ghost")}</div>
 </div></section>
 
 <section class="alt"><div class="wrap">
 <div class="head rv"><span class="eyebrow">Founder's message</span><h2>The people behind <em>EKASA</em></h2><p class="lead">Emotional &middot; Knowledge &middot; Aptitude &middot; Strength &middot; Awareness - the five words behind the name.</p></div>
-<div class="grid g2 stag" style="max-width:820px;margin:0 auto">
-<div class="person"><img src="img/founder-poonam.jpg" alt="Ar. Poonam Jain"><div class="cap"><b>Ar. Poonam Jain</b><span>Co-founder. Guided by emotional strength and purposeful clarity.</span></div></div>
-<div class="person"><img src="img/founder-amit.png" alt="Ar. Amit Khandelwal"><div class="cap"><b>Ar. Amit Khandelwal</b><span>Co-founder. Helps people reconnect with themselves through guided assessments and healing.</span></div></div>
+<div class="grid g2 stag founders" style="max-width:820px;margin:0 auto">
+<div class="person"><img src="img/founder-poonam.jpg" alt="Ar. Poonam Jain"><div class="cap"><b>Ar. Poonam Jain</b><span>Founder. Guided by emotional strength and purposeful clarity.</span></div></div>
+<div class="person"><img src="img/founder-amit.png" alt="Ar. Amit Khandelwal"><div class="cap"><b>Ar. Amit Khandelwal</b><span>Founder. Helps people reconnect with themselves through guided assessments and healing.</span></div></div>
 </div></div></section>
 
 <section class="glassy">{BL}<div class="wrap"><div class="mood glass tilt rv zoom">
@@ -272,9 +299,9 @@ about = head("About us", "Why people <em class=\"mark\">choose</em> EKASA", "Sel
 
 <section class="alt"><div class="wrap">
 <div class="head rv"><span class="eyebrow">Founder's message</span><h2>The people behind <em>EKASA</em></h2><p class="lead">Emotional &middot; Knowledge &middot; Aptitude &middot; Strength &middot; Awareness - the five words behind the name.</p></div>
-<div class="grid g2 stag" style="max-width:820px;margin:0 auto">
-<div class="person"><img src="img/founder-poonam.jpg" alt="Ar. Poonam Jain"><div class="cap"><b>Ar. Poonam Jain</b><span>Co-founder. Guided by emotional strength and purposeful clarity.</span></div></div>
-<div class="person"><img src="img/founder-amit.png" alt="Ar. Amit Khandelwal"><div class="cap"><b>Ar. Amit Khandelwal</b><span>Co-founder. Helps people reconnect with themselves through guided assessments and healing.</span></div></div>
+<div class="grid g2 stag founders" style="max-width:820px;margin:0 auto">
+<div class="person"><img src="img/founder-poonam.jpg" alt="Ar. Poonam Jain"><div class="cap"><b>Ar. Poonam Jain</b><span>Founder. Guided by emotional strength and purposeful clarity.</span></div></div>
+<div class="person"><img src="img/founder-amit.png" alt="Ar. Amit Khandelwal"><div class="cap"><b>Ar. Amit Khandelwal</b><span>Founder. Helps people reconnect with themselves through guided assessments and healing.</span></div></div>
 </div>
 <div class="head rv" style="margin-top:72px"><span class="eyebrow">Our experts</span><h2>The guides behind your <em>report</em></h2></div>
 <div class="grid g2 stag" style="max-width:820px;margin:0 auto">
