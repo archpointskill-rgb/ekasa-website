@@ -4,7 +4,7 @@ YEAR = datetime.date.today().year
 FP = "https://discover.ekasa.life/fp"
 DOST = "https://discover.ekasa.life/dost"
 OG_IMAGE = "img/ekasa-wordmark.png"
-SITE_URL = "https://www.ekasa.life"
+SITE_URL = "https://www.ekasa.in"
 SESSIONS_COUNT = "1000+"
 SESSIONS_VALUE = "1000"
 MAP_EMBED = "https://www.google.com/maps?q=92/64+Patel+Marg+Sector+9+Mansarovar+Jaipur+302020&output=embed"

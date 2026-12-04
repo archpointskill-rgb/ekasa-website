@@ -5,10 +5,32 @@
       "has": [
         {
           "type": "host",
+          "value": "ekasa.in"
+        }
+      ],
+      "destination": "https://www.ekasa.in/$1",
+      "permanent": true
+    },
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
           "value": "ekasa.life"
         }
       ],
-      "destination": "https://www.ekasa.life/$1",
+      "destination": "https://www.ekasa.in/$1",
+      "permanent": true
+    },
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.ekasa.life"
+        }
+      ],
+      "destination": "https://www.ekasa.in/$1",
       "permanent": true
     },
     {
